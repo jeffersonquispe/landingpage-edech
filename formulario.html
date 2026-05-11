@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Minimalista con Micro-Animaciones</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+        :root {
+            --bg-color: #0a0a0a;
+            --container-bg: #0f0f0f;
+            --text-primary: #ededed;
+            --text-secondary: #888888;
+            --border-color: #2a2a2a;
+            --border-focus: #ededed;
+            --accent: #ffffff;
+            --danger: #ff453a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: var(--text-primary);
+            font-weight: 300;
+        }
+
+        .form-container {
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            animation: fadeIn 0.8s ease-out;
+            /* Suave transición en todo el contenedor */
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .form-container:hover {
+            border-color: #3a3a3a;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Progress Bar Minimalista --- */
+        .progress-container {
+            width: 100%;
+            height: 1px;
+            background: var(--border-color);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            /* Animación más natural (cubic-bezier) */
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 40px;
+            font-size: 22px;
+            font-weight: 400;
+            text-align: left;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        .input-group {
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            /* Transición en el label al interactuar */
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+        }
+
+        /* Animación suave del label cuando el usuario pasa el cursor por el grupo */
+        .input-group:hover label {
+            color: #aaaaaa;
+            transform: translateX(2px);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 4px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+            /* Transiciones de color y espaciado (padding) */
+            transition: border-color 0.4s ease, background-color 0.4s ease, padding-left 0.4s ease;
+        }
+
+        /* Micro-animación al pasar el cursor sobre el input */
+        input:hover {
+            border-bottom-color: #4a4a4a;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Animación fluida al escribir (Focus) */
+        input:focus {
+            outline: none;
+            border-bottom-color: var(--border-focus);
+            background-color: rgba(255, 255, 255, 0.03);
+            padding-left: 10px; /* El texto y cursor se desplazan levemente a la derecha */
+        }
+
+        input:focus + label, .input-group:focus-within label {
+            color: var(--text-primary);
+            transform: translateX(4px);
+        }
+
+        input::placeholder {
+            color: #333333;
+            transition: color 0.3s ease;
+        }
+
+        input:hover::placeholder {
+            color: #555555;
+        }
+
+        /* --- Autocomplete List Styles --- */
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 180px;
+            overflow-y: auto;
+            z-index: 10;
+            display: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            /* Entrada fluida del dropdown */
+            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .autocomplete-list.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .autocomplete-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-secondary);
+            /* Transición principal de la lista */
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .autocomplete-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Línea indicadora animada en el autocompletado */
+        .autocomplete-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--text-primary);
+            opacity: 0;
+            transform: scaleY(0);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Efecto al pasar el cursor por las opciones sugeridas */
+        .autocomplete-item:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.02);
+            padding-left: 24px; /* Desplazamiento del texto */
+        }
+
+        .autocomplete-item:hover::before {
+            opacity: 1;
+            transform: scaleY(1); /* Crecimiento vertical de la línea */
+        }
+
+        .autocomplete-item strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .autocomplete-list::-webkit-scrollbar {
+            width: 2px;
+        }
+        .autocomplete-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .autocomplete-list::-webkit-scrollbar-thumb {
+            background: #444;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            /* Easing personalizado para que la animación se sienta "flotante" */
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-color);
+            flex: 2;
+        }
+
+        /* Botón primario Hover: Elevación suave y sombra delicada */
+        .btn-primary:hover {
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-secondary, .btn-danger {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        /* Botones Secundarios Hover: Elevación y sutil relleno de fondo */
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-3px);
+        }
+
+        .btn-danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(255, 69, 58, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary:active, .btn-danger:active {
+            transform: translateY(0) scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <!-- Indicador de Progreso -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <h2>Registro</h2>
+        <form action="#" method="POST" id="mainForm">
+            <!-- Textbox 1 -->
+            <div class="input-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" class="form-input" placeholder="jperez" autocomplete="name">
+            </div>
+            
+            <!-- Textbox 2 -->
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="correo@ejemplo.com" autocomplete="email">
+            </div>
+            
+            <!-- Textbox 3 con Autocompletado JS Customizado -->
+            <div class="input-group">
+                <label for="company">Empresa</label>
+                <input type="text" id="company" name="company" class="form-input" placeholder="Buscar empresa..." autocomplete="off">
+                <div class="autocomplete-list" id="autocompleteList"></div>
+            </div>
+
+            <!-- Textbox 4 con Autocompletado Nativo Datalist -->
+            <div class="input-group">
+                <label for="role">Cargo</label>
+                <input type="text" id="role" name="role" class="form-input" placeholder="Rol" list="rolesList" autocomplete="organization-title">
+                <datalist id="rolesList">
+                    <option value="Desarrollador Frontend">
+                    <option value="Desarrollador Backend">
+                    <option value="Diseñador UI/UX">
+                    <option value="Gerente de Proyectos">
+                    <option value="CEO">
+                </datalist>
+            </div>
+            
+            <!-- Botones -->
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="reset" class="btn btn-secondary" id="resetBtn">Limpiar</button>
+                <button type="button" class="btn btn-danger">Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('.form-input');
+            const progressBar = document.getElementById('progressBar');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Lógica Barra Progreso
+            const updateProgress = () => {
+                let filledInputs = 0;
+                inputs.forEach(input => {
+                    if (input.value.trim() !== '') {
+                        filledInputs++;
+                    }
+                });
+                const percentage = (filledInputs / inputs.length) * 100;
+                progressBar.style.width = percentage + '%';
+            };
+
+            inputs.forEach(input => {
+                input.addEventListener('input', updateProgress);
+                input.addEventListener('change', updateProgress);
+            });
+
+            resetBtn.addEventListener('click', () => {
+                setTimeout(updateProgress, 10);
+            });
+
+            // Lógica Autocompletado (Empresa)
+            const companyInput = document.getElementById('company');
+            const autocompleteList = document.getElementById('autocompleteList');
+            
+            const companiesData = [
+                "Apple", "Amazon", "Alphabet (Google)", "Meta (Facebook)", 
+                "Microsoft", "Netflix", "Tesla", "IBM", "Oracle", "Spotify", 
+                "Adobe", "Salesforce", "Intel", "Nvidia", "Samsung"
+            ];
+
+            const showAutocomplete = (value) => {
+                autocompleteList.innerHTML = '';
+                if (!value) {
+                    autocompleteList.classList.remove('show');
+                    return;
+                }
+
+                const filtered = companiesData.filter(company => 
+                    company.toLowerCase().includes(value.toLowerCase())
+                );
+
+                if (filtered.length > 0) {
+                    filtered.forEach(company => {
+                        const div = document.createElement('div');
+                        div.className = 'autocomplete-item';
+                        
+                        const regex = new RegExp(`(${value})`, "gi");
+                        div.innerHTML = company.replace(regex, "<strong>$1</strong>");
+                        
+                        div.addEventListener('click', () => {
+                            companyInput.value = company;
+                            autocompleteList.classList.remove('show');
+                            updateProgress(); 
+                        });
+                        
+                        autocompleteList.appendChild(div);
+                    });
+                    autocompleteList.classList.add('show');
+                } else {
+                    autocompleteList.classList.remove('show');
+                }
+            };
+
+            companyInput.addEventListener('input', (e) => {
+                showAutocomplete(e.target.value);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (e.target !== companyInput && e.target !== autocompleteList) {
+                    autocompleteList.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

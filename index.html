@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroAcademy — Cursos de Inteligencia Artificial</title>
+    <meta name="description" content="Aprende Inteligencia Artificial, Machine Learning y Deep Learning con cursos online impartidos por expertos. Únete a +2,500 estudiantes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="2"/><circle cx="16" cy="10" r="3" fill="url(#lg)"/><circle cx="10" cy="20" r="2.5" fill="#7c3aed"/><circle cx="22" cy="20" r="2.5" fill="#06b6d4"/><line x1="16" y1="13" x2="10" y2="18" stroke="#7c3aed" stroke-width="1.5"/><line x1="16" y1="13" x2="22" y2="18" stroke="#06b6d4" stroke-width="1.5"/><line x1="10" y1="20" x2="22" y2="20" stroke="#444" stroke-width="1"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+            <span>NeuroAcademy</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#suscripcion" class="nav-cta">Inscribirse</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<main>
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow hero-glow--1"></div>
+    <div class="hero-glow hero-glow--2"></div>
+    <div class="hero-content">
+        <div class="hero-badge">🚀 Nuevos cursos 2026 disponibles</div>
+        <h1>Domina la <span class="gradient-text">Inteligencia Artificial</span> desde cero</h1>
+        <p class="hero-subtitle">Cursos prácticos de IA, Machine Learning y LLMs diseñados por ingenieros en producción. Aprende haciendo proyectos reales.</p>
+        <div class="hero-buttons">
+            <a href="#cursos" class="btn btn-primary-glow">Explorar Cursos</a>
+            <a href="#suscripcion" class="btn btn-outline">Clase Gratuita →</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-number" data-target="2500">0</span><span class="stat-label">Estudiantes</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-number" data-target="15">0</span><span class="stat-label">Cursos</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-number" data-target="98" data-suffix="%">0</span><span class="stat-label">Satisfacción</span></div>
+        </div>
+    </div>
+    <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- ========== CURSOS ========== -->
+<section class="section" id="cursos">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Programas</span>
+            <h2>Nuestros <span class="gradient-text">Cursos</span></h2>
+            <p>Rutas de aprendizaje diseñadas para llevarte de principiante a profesional en IA.</p>
+        </div>
+        <div class="courses-grid">
+            <!-- Curso 1 -->
+            <div class="course-card animate-on-scroll" data-delay="0">
+                <div class="course-badge badge-basic">Básico</div>
+                <div class="course-icon">🧠</div>
+                <h3>Fundamentos de IA & Machine Learning</h3>
+                <p>Domina las bases del aprendizaje automático, desde la teoría hasta la implementación con Python.</p>
+                <div class="course-meta">
+                    <span>📅 8 semanas</span>
+                    <span>📦 7 módulos</span>
+                </div>
+                <div class="course-price"><span class="price-old">$199</span><span class="price-current">$99</span></div>
+                <button class="btn-syllabus" data-course="0">Ver Temario ↓</button>
+                <div class="syllabus">
+                    <ul>
+                        <li>Introducción a la IA y su historia</li>
+                        <li>Python para Data Science</li>
+                        <li>Álgebra lineal y probabilidad aplicada</li>
+                        <li>Algoritmos de ML supervisado</li>
+                        <li>Algoritmos no supervisados</li>
+                        <li>Evaluación y optimización de modelos</li>
+                        <li>Proyecto integrador: predicción de datos reales</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Curso 2 -->
+            <div class="course-card animate-on-scroll" data-delay="150">
+                <div class="course-badge badge-inter">Intermedio</div>
+                <div class="course-icon">⚡</div>
+                <h3>Deep Learning & Redes Neuronales</h3>
+                <p>Construye redes neuronales profundas con TensorFlow y PyTorch para visión y NLP.</p>
+                <div class="course-meta">
+                    <span>📅 10 semanas</span>
+                    <span>📦 7 módulos</span>
+                </div>
+                <div class="course-price"><span class="price-old">$299</span><span class="price-current">$149</span></div>
+                <button class="btn-syllabus" data-course="1">Ver Temario ↓</button>
+                <div class="syllabus">
+                    <ul>
+                        <li>Perceptrones y redes feedforward</li>
+                        <li>TensorFlow y PyTorch desde cero</li>
+                        <li>CNNs para visión por computadora</li>
+                        <li>RNNs y procesamiento de secuencias</li>
+                        <li>Transfer Learning en la práctica</li>
+                        <li>GANs: redes generativas adversarias</li>
+                        <li>Proyecto: clasificador de imágenes en producción</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Curso 3 -->
+            <div class="course-card animate-on-scroll" data-delay="300">
+                <div class="course-badge badge-adv">Avanzado</div>
+                <div class="course-icon">🤖</div>
+                <h3>IA Generativa & LLMs</h3>
+                <p>Domina Transformers, prompt engineering, RAG y crea agentes de IA empresariales.</p>
+                <div class="course-meta">
+                    <span>📅 12 semanas</span>
+                    <span>📦 7 módulos</span>
+                </div>
+                <div class="course-price"><span class="price-old">$399</span><span class="price-current">$199</span></div>
+                <button class="btn-syllabus" data-course="2">Ver Temario ↓</button>
+                <div class="syllabus">
+                    <ul>
+                        <li>Arquitectura Transformer a fondo</li>
+                        <li>GPT, Claude y modelos de lenguaje</li>
+                        <li>Fine-tuning y RLHF</li>
+                        <li>Prompt Engineering avanzado</li>
+                        <li>RAG y bases de datos vectoriales</li>
+                        <li>Agentes de IA autónomos</li>
+                        <li>Proyecto: chatbot empresarial con RAG</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Curso 4 -->
+            <div class="course-card animate-on-scroll" data-delay="450">
+                <div class="course-badge badge-inter">Intermedio</div>
+                <div class="course-icon">🚀</div>
+                <h3>Google Antigravity para Developers</h3>
+                <p>Explora las APIs experimentales de Google, integra servicios de IA en la nube y construye aplicaciones escalables con las herramientas del ecosistema Google.</p>
+                <div class="course-meta">
+                    <span>📅 10 semanas</span>
+                    <span>📦 8 módulos</span>
+                </div>
+                <div class="course-price"><span class="price-old">$349</span><span class="price-current">$179</span></div>
+                <button class="btn-syllabus" data-course="3">Ver Temario ↓</button>
+                <div class="syllabus">
+                    <ul>
+                        <li>Introducción al ecosistema Google Cloud & AI</li>
+                        <li>Google Cloud Platform: Compute, Storage & Networking</li>
+                        <li>Vertex AI y AutoML en la práctica</li>
+                        <li>APIs de Google: Gemini, Vision, Natural Language</li>
+                        <li>Firebase & Cloud Functions para backends inteligentes</li>
+                        <li>MLOps con Google Cloud: pipelines y despliegue</li>
+                        <li>Google Kubernetes Engine para apps de IA en producción</li>
+                        <li>Proyecto: plataforma full-stack con Gemini API & Cloud Run</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Curso 5 -->
+            <div class="course-card animate-on-scroll" data-delay="600">
+                <div class="course-badge badge-adv">Avanzado</div>
+                <div class="course-icon">🧑‍💻</div>
+                <h3>Claude Code for Developers</h3>
+                <p>Domina el agentic coding con Claude: acelera tu flujo de desarrollo, automatiza tareas complejas y construye con IA como copiloto profesional.</p>
+                <div class="course-meta">
+                    <span>📅 8 semanas</span>
+                    <span>📦 7 módulos</span>
+                </div>
+                <div class="course-price"><span class="price-old">$299</span><span class="price-current">$149</span></div>
+                <button class="btn-syllabus" data-course="4">Ver Temario ↓</button>
+                <div class="syllabus">
+                    <ul>
+                        <li>Introducción al agentic coding y flujos con Claude</li>
+                        <li>Prompt engineering para generación y refactorización de código</li>
+                        <li>Model Context Protocol (MCP): arquitectura y servidores</li>
+                        <li>Debugging y análisis de código asistido por IA</li>
+                        <li>Automatización de tests, documentación y code reviews</li>
+                        <li>CI/CD inteligente: integración de Claude en pipelines</li>
+                        <li>Proyecto: CLI de productividad full-stack con Claude API</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TESTIMONIOS ========== -->
+<section class="section section-alt" id="testimonios">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Comunidad</span>
+            <h2>Lo que dicen nuestros <span class="gradient-text">Estudiantes</span></h2>
+        </div>
+        <div class="testimonials-wrapper">
+            <div class="testimonials-track" id="testimonialsTrack">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Los cursos me dieron las herramientas para liderar la implementación de ML en mi equipo. Contenido de primer nivel."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#7c3aed,#c084fc)">MG</div>
+                        <div><strong>María García</strong><span>Data Scientist — Mercado Libre</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"El módulo de LLMs es lo más actualizado que he encontrado en español. Muy práctico y directo al grano."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#06b6d4,#67e8f9)">CR</div>
+                        <div><strong>Carlos Rivera</strong><span>CTO — Fintech Startup</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Pasé de no saber nada de IA a implementar modelos en producción en 3 meses. Increíble transformación profesional."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">AM</div>
+                        <div><strong>Ana Martínez</strong><span>Ing. de Software — Google</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"La comunidad y el soporte son excepcionales. Vale cada centavo invertido. 100% recomendado."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#10b981,#6ee7b7)">DL</div>
+                        <div><strong>Diego López</strong><span>Freelancer IA</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots" id="testimonialDots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section" id="faq">
+    <div class="container container-sm">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Soporte</span>
+            <h2>Preguntas <span class="gradient-text">Frecuentes</span></h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item animate-on-scroll">
+                <button class="faq-question">¿Necesito experiencia previa en programación?<span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No. Nuestro curso de Fundamentos está diseñado para principiantes absolutos. Incluye un módulo introductorio de Python donde aprenderás todo lo necesario para seguir el resto del programa.</p></div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <button class="faq-question">¿Cuánto tiempo dura cada curso?<span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Los cursos duran entre 8 y 12 semanas dependiendo del nivel. Cada semana requiere aproximadamente 6-8 horas de dedicación entre videos, lecturas y proyectos prácticos.</p></div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <button class="faq-question">¿Los cursos incluyen certificado?<span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Sí. Al completar cada curso recibirás un certificado digital verificable que puedes compartir en LinkedIn y tu portafolio profesional.</p></div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <button class="faq-question">¿Puedo acceder al contenido después de terminar?<span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Absolutamente. Una vez inscrito, tienes acceso de por vida al contenido del curso, incluyendo todas las actualizaciones futuras que se agreguen.</p></div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <button class="faq-question">¿Qué métodos de pago aceptan?<span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Aceptamos tarjetas de crédito/débito (Visa, Mastercard, AMEX), PayPal y transferencias bancarias. También ofrecemos planes de pago en cuotas sin interés.</p></div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+                <button class="faq-question">¿Hay soporte o mentoría personalizada?<span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Sí. Todos los cursos incluyen acceso a nuestra comunidad en Discord con mentores disponibles, sesiones semanales de Q&A en vivo y revisión de proyectos por instructores.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SUSCRIPCIÓN ========== -->
+<section class="section section-alt" id="suscripcion">
+    <div class="container container-sm">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Únete</span>
+            <h2>Comienza tu camino en <span class="gradient-text">IA</span></h2>
+            <p>Déjanos tus datos y recibe acceso a una clase gratuita + descuento exclusivo de lanzamiento.</p>
+        </div>
+        <form class="sub-form animate-on-scroll" id="subForm">
+            <div class="form-progress"><div class="form-progress-bar" id="formProgress"></div></div>
+            <div class="form-group">
+                <label for="subName">Nombre completo</label>
+                <input type="text" id="subName" placeholder="Tu nombre" required class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="subEmail">Email</label>
+                <input type="email" id="subEmail" placeholder="correo@ejemplo.com" required class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="subCourse">Curso de interés</label>
+                <select id="subCourse" required class="form-input">
+                    <option value="" disabled selected>Selecciona un curso</option>
+                    <option value="fundamentos">Fundamentos de IA & ML</option>
+                    <option value="deeplearning">Deep Learning & Redes Neuronales</option>
+                    <option value="genai">IA Generativa & LLMs</option>
+                    <option value="google-antigravity">Google Antigravity para Developers</option>
+                    <option value="claude-code">Claude Code for Developers</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="subMsg">Mensaje <span style="color:var(--text-muted)">(opcional)</span></label>
+                <textarea id="subMsg" placeholder="¿Alguna pregunta o comentario?" rows="3" class="form-input"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary-glow btn-full" id="submitBtn">
+                <span class="btn-text">Enviar Inscripción</span>
+                <span class="btn-loader" style="display:none">⏳</span>
+            </button>
+            <div class="form-success" id="formSuccess" style="display:none">
+                <div class="success-check">✓</div>
+                <p>¡Inscripción exitosa! Revisa tu correo.</p>
+            </div>
+        </form>
+    </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <div class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg2)" stroke-width="2"/><circle cx="16" cy="10" r="3" fill="url(#lg2)"/><circle cx="10" cy="20" r="2.5" fill="#7c3aed"/><circle cx="22" cy="20" r="2.5" fill="#06b6d4"/><line x1="16" y1="13" x2="10" y2="18" stroke="#7c3aed" stroke-width="1.5"/><line x1="16" y1="13" x2="22" y2="18" stroke="#06b6d4" stroke-width="1.5"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+                <span>NeuroAcademy</span>
+            </div>
+            <p>Formando a la próxima generación de profesionales en Inteligencia Artificial.</p>
+        </div>
+        <div class="footer-links">
+            <h3 class="footer-heading">Navegación</h3>
+            <a href="#cursos">Cursos</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="#faq">FAQ</a>
+            <a href="#suscripcion">Inscribirse</a>
+        </div>
+        <div class="footer-links">
+            <h3 class="footer-heading">Legal</h3>
+            <a href="#">Términos de uso</a>
+            <a href="#">Política de privacidad</a>
+            <a href="#">Contacto</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 NeuroAcademy. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
